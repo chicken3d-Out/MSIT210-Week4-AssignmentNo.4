@@ -6,17 +6,49 @@
  <span>
    <a href="{% url 'post_update' post.pk %}">Edit</a> | 
    <a href="{% url 'post_delete' post.pk %}">Delete</a>
-</span>
+ </span>
  
  <p>{{ post.body }}</p>
  
-   <h4>Comments ({{ post.comments.count }})</h4>
-   <ul>
-      {% for comment in post.comments.all %}
-         <li><strong>{{ comment.author }}:</strong> {{ comment.text }} | {{ comment.created_at|timesince}} ago.</li>
-      {% empty %}
-         <li>No comment yet.</li>
-      {% endfor %}
-   </ul>  
- 
+ <h4>Comments ({{ post.comments.count }})</h4>
+ <ul>
+    {% for comment in post.comments.all %}
+       <li>
+         <strong>{{ comment.author }}:</strong>
+         {{ comment.text }} |
+         {{ comment.created_at|timesince }} ago.
+       </li>
+    {% empty %}
+       <li>No comment yet.</li>
+    {% endfor %}
+ </ul>
+
+ <!-- ✅ ADD COMMENT FORM -->
+ <hr>
+ <h4>Add a Comment</h4>
+
+ <form method="post" novalidate>
+     {% csrf_token %}
+
+     {{ form.non_field_errors }}
+
+     <p>
+         {{ form.author.label_tag }}<br>
+         {{ form.author }}
+         {% if form.author.errors %}
+             <span style="color:red;">{{ form.author.errors|striptags }}</span>
+         {% endif %}
+     </p>
+
+     <p>
+         {{ form.text.label_tag }}<br>
+         {{ form.text }}
+         {% if form.text.errors %}
+             <span style="color:red;">{{ form.text.errors|striptags }}</span>
+         {% endif %}
+     </p>
+
+     <button type="submit">Add Comment</button>
+ </form>
+
 {% endblock %}
